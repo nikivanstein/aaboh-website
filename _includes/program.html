@@ -1,0 +1,23 @@
+{%- comment -%} Workshop programme. Params: program {%- endcomment -%}
+{%- if include.program and include.program.size > 0 %}
+<ol class="program">
+  {%- for item in include.program %}
+  <li class="program__item program__item--{{ item.type | default: 'paper' }}">
+    <div class="program__meta">
+      {%- case item.type %}
+      {%- when 'keynote' %}<span class="tag tag--accent">Invited talk</span>
+      {%- when 'discussion' %}<span class="tag">Discussion</span>
+      {%- else %}<span class="tag">Paper</span>
+      {%- endcase %}
+      {%- if item.minutes %}<span class="program__time">{{ item.minutes }} min</span>{% endif %}
+    </div>
+    <p class="program__title">{% if item.type == 'discussion' %}{{ item.title }}{% else %}“{{ item.title }}”{% endif %}</p>
+    {%- if item.authors %}
+    <p class="program__authors">{% if item.authors_url %}<a href="{{ item.authors_url }}">{{ item.authors }}</a>{% else %}{{ item.authors }}{% endif %}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="placeholder">The programme will be announced after notification of acceptance.</p>
+{%- endif %}

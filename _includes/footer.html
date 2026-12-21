@@ -1,0 +1,22 @@
+{%- assign current = site.editions | where: "year", site.current_edition | first -%}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__title">{{ site.title }}</p>
+      <p class="site-footer__desc">{{ site.long_title }}</p>
+      {%- if current %}
+      <p class="site-footer__desc">A workshop at <a href="{{ current.gecco_url }}">{{ current.gecco }}</a>, the Genetic and Evolutionary Computation Conference.</p>
+      {%- endif %}
+    </div>
+    <nav aria-label="Footer">
+      <ul class="site-footer__links">
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {{ site.time | date: "%Y" }} {{ site.long_title }}</p>
+  </div>
+</footer>

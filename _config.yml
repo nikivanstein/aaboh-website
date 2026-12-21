@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# AABOH website — site-wide settings
+# ---------------------------------------------------------------------------
+title: AABOH
+long_title: Analysing algorithmic behaviour of optimisation heuristics
+description: >-
+  AABOH is a GECCO workshop on analysing the algorithmic behaviour of
+  optimisation heuristics: dynamics, structural bias, diversity, convergence
+  and anytime performance of optimisation and machine-learning algorithms.
+url: "https://aaboh.nl"   # production domain (used for canonical/SEO links)
+baseurl: ""               # overridden automatically by the GitHub Pages workflow
+lang: en
+
+# The edition (year) shown on the home page. Bump this when a new edition starts.
+current_edition: 2026
+
+logo: /assets/img/gecco-2026-logo.png
+
+collections:
+  editions:
+    output: true
+    sort_by: year
+
+defaults:
+  - scope: { path: "", type: editions }
+    values: { layout: edition }
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

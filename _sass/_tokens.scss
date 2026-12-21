@@ -1,0 +1,41 @@
+// Design tokens — change colours/fonts here.
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/montserrat-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/montserrat-latin-wght-italic.woff2") format("woff2");
+}
+
+:root {
+  --c-primary: #1a6c7a;      // teal (from the original theme)
+  --c-primary-dark: #0f4f5a;
+  --c-primary-deep: #0a3640;
+  --c-navy: #000f2b;
+  --c-accent: #c8102e;       // red accent used for headings on the old site
+  --c-accent-soft: #fde8eb;
+  --c-text: #1f2a33;
+  --c-muted: #5b6770;
+  --c-border: #dce7eb;
+  --c-tint: #f3f9fb;
+  --c-white: #fff;
+
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(0, 15, 43, .06), 0 8px 24px rgba(0, 15, 43, .07);
+  --container: 1180px;
+  --header-h: 72px;
+}

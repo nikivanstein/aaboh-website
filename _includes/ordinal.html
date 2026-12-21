@@ -1,0 +1,2 @@
+{%- assign n = include.n | plus: 0 -%}{%- assign m100 = n | modulo: 100 -%}{%- assign m10 = n | modulo: 10 -%}
+{%- if m100 >= 11 and m100 <= 13 -%}{{ n }}th{%- elsif m10 == 1 -%}{{ n }}st{%- elsif m10 == 2 -%}{{ n }}nd{%- elsif m10 == 3 -%}{{ n }}rd{%- else -%}{{ n }}th{%- endif -%}

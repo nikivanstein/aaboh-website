@@ -1,0 +1,24 @@
+{%- comment -%} Hero banner. Params: edition (an editions document) {%- endcomment -%}
+{%- assign e = include.edition -%}
+<section class="hero{% unless e.hero_image %} hero--plain{% endunless %}"{% if e.hero_image %} style="--hero-image: url('{{ e.hero_image | relative_url }}')"{% endif %}>
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <p class="hero__eyebrow">{{ e.gecco }} workshop{% if e.location %} <span aria-hidden="true">·</span> {{ e.location }}{% endif %}</p>
+    <h1 class="hero__title">AABOH <span class="hero__year">{{ e.year }}</span></h1>
+    <p class="hero__subtitle">{{ site.long_title }}</p>
+    {%- if e.number %}
+    <p class="hero__badge">{% include ordinal.html n=e.number %} edition</p>
+    {%- endif %}
+    {%- unless e.archived %}
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#cfp">Call for papers</a>
+      <a class="btn btn--ghost" href="#dates">Important dates</a>
+    </div>
+    {%- assign deadline = e.dates | where: "deadline", true | first %}
+    {%- if deadline %}
+    {%- assign dl = deadline.extended | default: deadline.date %}
+    <p class="hero__countdown" data-countdown="{{ dl | date: '%Y-%m-%d' }}" hidden></p>
+    {%- endif %}
+    {%- endunless %}
+  </div>
+</section>

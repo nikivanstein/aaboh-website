@@ -7,8 +7,9 @@ description: >-
   AABOH is a GECCO workshop on analysing the algorithmic behaviour of
   optimisation heuristics: dynamics, structural bias, diversity, convergence
   and anytime performance of optimisation and machine-learning algorithms.
-url: "https://aaboh.nl"   # production domain (used for canonical/SEO links)
-baseurl: ""               # overridden automatically by the GitHub Pages workflow
+# `url` and `baseurl` are deliberately not set: GitHub Pages fills them in
+# (e.g. https://<user>.github.io + /aaboh-website, or https://aaboh.nl + "" once
+# the custom domain is configured). Locally they default to localhost and "".
 lang: en
 
 # The edition (year) shown on the home page. Bump this when a new edition starts.

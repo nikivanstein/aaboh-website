@@ -2,6 +2,7 @@
 {%- assign k = include.k -%}
 <span class="keynote">
   <span class="keynote__speaker">{% if k.url %}<a href="{{ k.url }}">{{ k.speaker }}</a>{% else %}{{ k.speaker }}{% endif %}</span>
+  {%- if k.affiliation %}<span class="keynote__aff">{{ k.affiliation }}</span>{% endif %}
   <span class="keynote__title">“{{ k.title }}”</span>
-  {%- if k.slides %} <a class="keynote__slides" href="{{ k.slides | relative_url }}">Slides (PDF)</a>{% endif %}
+  {%- if k.slides %} <a class="keynote__slides" href="{{ k.slides | relative_url }}" download>Download slides (PDF)</a>{% endif %}
 </span>

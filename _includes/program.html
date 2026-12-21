@@ -9,11 +9,16 @@
       {%- when 'discussion' %}<span class="tag">Discussion</span>
       {%- else %}<span class="tag">Paper</span>
       {%- endcase %}
-      {%- if item.minutes %}<span class="program__time">{{ item.minutes }} min</span>{% endif %}
+      {%- if item.time %}<span class="program__time">{{ item.time }}</span>
+      {%- elsif item.minutes %}<span class="program__time">{{ item.minutes }} min</span>{% endif %}
+      {%- if item.id %}<span class="program__id">{{ item.id }}</span>{% endif %}
     </div>
     <p class="program__title">{% if item.type == 'discussion' %}{{ item.title }}{% else %}“{{ item.title }}”{% endif %}</p>
     {%- if item.authors %}
     <p class="program__authors">{% if item.authors_url %}<a href="{{ item.authors_url }}">{{ item.authors }}</a>{% else %}{{ item.authors }}{% endif %}</p>
+    {%- endif %}
+    {%- if item.slides %}
+    <a class="download" href="{{ item.slides | relative_url }}" download>Download slides (PDF)</a>
     {%- endif %}
   </li>
   {%- endfor %}

@@ -187,3 +187,12 @@
   .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
   .person__photo { width: 120px; height: 120px; }
 }
+
+.program__time { font-variant-numeric: tabular-nums; }
+.program__id { margin-left: auto; font: .75rem/1 var(--font-mono); color: var(--c-muted); }
+.keynote__aff { font-size: .85rem; color: var(--c-muted); }
+.download {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem; font-size: .85rem; font-weight: 600; text-decoration: none;
+}
+.download::before { content: "↓"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--c-tint); }
+.download:hover { text-decoration: underline; }

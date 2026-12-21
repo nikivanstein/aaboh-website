@@ -12,9 +12,10 @@ baseurl: ""               # overridden automatically by the GitHub Pages workflo
 lang: en
 
 # The edition (year) shown on the home page. Bump this when a new edition starts.
-current_edition: 2026
+current_edition: 2027
 
-logo: /assets/img/gecco-2026-logo.png
+# Fallback header logo; the current edition can set its own `logo`.
+logo: /assets/img/gecco-2027-logo.png
 
 collections:
   editions:

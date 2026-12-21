@@ -1,7 +1,9 @@
+{%- assign current = site.editions | where: "year", site.current_edition | first -%}
+{%- assign logo = current.logo | default: site.logo -%}
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-      <img class="brand__logo" src="{{ site.logo | relative_url }}" alt="" width="48" height="45">
+      <img class="brand__logo" src="{{ logo | relative_url }}" alt="" width="48" height="43">
       <span class="brand__text">
         <span class="brand__name">{{ site.title }}</span>
         <span class="brand__tag">GECCO workshop</span>

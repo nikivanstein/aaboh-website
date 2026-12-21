@@ -113,7 +113,6 @@
 .keynote__speaker { font-weight: 700; color: var(--c-navy); }
 .keynote__title { font-style: italic; }
 .keynote__slides { font-size: .85rem; font-weight: 600; }
-.keynote-list--compact li { display: grid; grid-template-columns: 3.25rem 1fr; gap: .25rem; font-size: .92rem; line-height: 1.5; }
 .keynote__year { font-weight: 800; color: var(--c-primary); }
 
 /* Programme ---------------------------------------------------------- */
@@ -196,3 +195,10 @@
 }
 .download::before { content: "↓"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--c-tint); }
 .download:hover { text-decoration: underline; }
+
+/* Previous editions (sidebar) */
+.prev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.prev-list__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-weight: 700; color: var(--c-navy); text-decoration: none; }
+.prev-list__head:hover { color: var(--c-primary); }
+.prev-list__meta { flex-basis: 100%; font-weight: 500; font-size: .8rem; color: var(--c-muted); }
+.prev-list__talk { margin-top: .35rem; padding-left: .75rem; border-left: 2px solid var(--c-border); font-size: .9rem; line-height: 1.5; }

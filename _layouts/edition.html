@@ -75,7 +75,7 @@ layout: default
   <aside class="edition__side">
     <section class="card" id="dates">
       <h2 class="card__title">Important dates</h2>
-      {% include dates.html dates=e.dates %}
+      {% include dates.html dates=e.dates note=e.dates_note %}
     </section>
 
     {%- if e.keynotes.size > 0 %}
@@ -89,11 +89,16 @@ layout: default
 
     {%- if previous.size > 0 %}
     <section class="card">
-      <h2 class="card__title">Previous keynotes</h2>
-      <ul class="keynote-list keynote-list--compact">
-        {%- for p in previous limit: 2 %}{% for k in p.keynotes %}
-        <li><span class="keynote__year">{{ p.year }}</span>{% include keynote.html k=k %}</li>
-        {%- endfor %}{% endfor %}
+      <h2 class="card__title">Previous editions</h2>
+      <ul class="prev-list">
+        {%- for p in previous limit: 3 %}
+        <li>
+          <a class="prev-list__head" href="{{ p.url | relative_url }}"><span class="keynote__year">{{ p.year }}</span> AABOH {{ p.year }} <span class="prev-list__meta">{{ p.gecco }}{% if p.location %} · {{ p.location }}{% endif %}</span></a>
+          {%- for k in p.keynotes %}
+          <div class="prev-list__talk">{% include keynote.html k=k %}</div>
+          {%- endfor %}
+        </li>
+        {%- endfor %}
       </ul>
       <a class="card__more" href="{{ '/history/' | relative_url }}">All editions →</a>
     </section>

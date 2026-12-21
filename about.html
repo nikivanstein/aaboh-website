@@ -1,0 +1,16 @@
+---
+title: Workshop organisers
+permalink: /about/
+eyebrow: AABOH
+lead: AABOH is organised by researchers working on the analysis and design of optimisation heuristics.
+---
+{%- for o in site.data.organisers %}
+<section class="bio" id="{{ o.id }}">
+  <img class="bio__photo" src="{{ o.photo | relative_url }}" alt="Portrait of {{ o.name }}" loading="lazy" width="180" height="180">
+  <div class="bio__text">
+    <h2 class="bio__name">{% if o.url %}<a href="{{ o.url }}">{{ o.name }}</a>{% else %}{{ o.name }}{% endif %}</h2>
+    <p class="bio__aff">{{ o.affiliation }}</p>
+    {{ o.bio | markdownify }}
+  </div>
+</section>
+{%- endfor %}

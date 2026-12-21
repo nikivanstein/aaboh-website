@@ -1,0 +1,17 @@
+{%- comment -%} Important-dates timeline. Params: dates {%- endcomment -%}
+<ol class="timeline">
+  {%- for d in include.dates %}
+  {%- assign last = d.extended | default: d.date %}
+  <li class="timeline__item{% if d.deadline %} timeline__item--key{% endif %}" data-date="{{ last | date: '%Y-%m-%d' }}">
+    <span class="timeline__label">{{ d.label }}</span>
+    <span class="timeline__date">
+      {%- if d.extended %}
+      <s>{{ d.date | date: "%B %-d, %Y" }}</s>
+      <time datetime="{{ d.extended | date: '%Y-%m-%d' }}">{{ d.extended | date: "%B %-d, %Y" }}</time> <span class="tag">extended</span>
+      {%- else %}
+      <time datetime="{{ d.date | date: '%Y-%m-%d' }}">{{ d.date | date: "%B %-d, %Y" }}</time>
+      {%- endif %}
+    </span>
+  </li>
+  {%- endfor %}
+</ol>

@@ -1,0 +1,13 @@
+{%- assign e = include.edition -%}
+<section class="cta" id="submit">
+  <div class="container cta__inner">
+    <h2 class="cta__title">Submit your paper</h2>
+    <p>Papers are submitted via the {{ e.gecco }} conference submission system.</p>
+    <div class="cta__actions">
+      <a class="btn btn--light" href="{{ e.submission_url | default: e.gecco_url }}">Go to {{ e.gecco }}</a>
+      {%- if e.instructions_url %}
+      <a class="btn btn--ghost" href="{{ e.instructions_url }}">Submission instructions</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1 @@
+Each paper submitted to AABOH will be rigorously reviewed in a double-blind review process. In other words, authors should not know who the reviewers of their work are and reviewers should not know who the authors are. To this end, the following information is very important:

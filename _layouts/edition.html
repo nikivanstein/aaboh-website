@@ -1,0 +1,112 @@
+---
+layout: default
+---
+{%- comment -%}
+  Renders a workshop edition. Used both by documents in _editions/ and by the
+  home page (which sets `edition_year` or falls back to site.current_edition).
+{%- endcomment -%}
+{%- if page.collection == "editions" -%}
+  {%- assign e = page -%}
+{%- else -%}
+  {%- assign wanted = page.edition_year | default: site.current_edition -%}
+  {%- assign e = site.editions | where: "year", wanted | first -%}
+{%- endif -%}
+{%- assign topics = e.topics | default: site.data.cfp.topics -%}
+{%- assign previous = "" | split: "" -%}
+{%- assign sorted_editions = site.editions | sort: "year" | reverse -%}
+{%- for x in sorted_editions -%}{%- if x.year < e.year -%}{%- assign previous = previous | push: x -%}{%- endif -%}{%- endfor -%}
+
+{% include hero.html edition=e %}
+
+{%- if e.archived %}
+<div class="container container--narrow section prose">
+  <p class="lead">The {% include ordinal.html n=e.number %} edition of AABOH was held at {{ e.gecco }}{% if e.location %} in {{ e.location }}{% endif %}.</p>
+  {%- if e.keynotes.size > 0 %}
+  <h2>Invited talk{% if e.keynotes.size > 1 %}s{% endif %}</h2>
+  <ul class="keynote-list">
+    {%- for k in e.keynotes %}<li>{% include keynote.html k=k %}</li>{% endfor %}
+  </ul>
+  {%- endif %}
+  {%- if e.external_url %}
+  <p><a class="btn btn--primary" href="{{ e.external_url }}">Visit the {{ e.year }} workshop website</a></p>
+  {%- endif %}
+  <p><a href="{{ '/history/' | relative_url }}">← All editions</a></p>
+</div>
+{%- else %}
+
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- if e.year != site.current_edition %}
+<div class="notice">
+  <div class="container">This is the archived page of the {{ e.year }} edition. <a href="{{ '/' | relative_url }}">See the current edition →</a></div>
+</div>
+{%- endif %}
+
+<div class="container section edition">
+  <article class="edition__main prose" id="cfp">
+    <p class="kicker">Call for papers</p>
+    <h2 id="introduction">Introduction</h2>
+    {% capture intro %}{% include cfp/introduction.md %}{% endcapture %}{{ intro | markdownify }}
+
+    <h2 id="topics">Topics</h2>
+    {% capture ti %}{% include cfp/topics-intro.md %}{% endcapture %}{{ ti | markdownify }}
+    <ul class="chips">
+      {%- for t in topics %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    <p>All accepted papers of this workshop will be included in the ACM Proceedings of the Genetic and Evolutionary Computation Conference ({{ e.gecco }}) <em>Companion Volume</em>.</p>
+
+    <h2 id="review">Double-blind review process</h2>
+    {% capture db %}{% include cfp/double-blind.md %}{% endcapture %}{{ db | markdownify }}
+    <div class="callout">
+      {% capture an %}{% include cfp/anonymize.md %}{% endcapture %}{{ an | markdownify }}
+    </div>
+    <p>If you are using LaTeX, consider using the following header to remove the author listing and sections marked as containing identifying information (e.g. Acknowledgements):</p>
+    <div class="code">
+      <pre><code data-copy-source>{{ site.data.cfp.latex_header }}</code></pre>
+      <button class="code__copy" type="button" data-copy>Copy</button>
+    </div>
+
+    <h2 id="instructions">Instructions for authors</h2>
+    <p>Submitted papers must not exceed <strong>{{ e.page_limit | default: 8 }} pages</strong> (excluding references) and are required to comply with the {% if e.instructions_url %}<a href="{{ e.instructions_url }}">GECCO {{ e.year }} paper submission instructions</a>{% else %}GECCO {{ e.year }} paper submission instructions{% endif %}. Submitted papers should use the GECCO template.</p>
+
+    <h2 id="program">Programme{% if e.program.size > 0 and e.program_final != true and e.year == site.current_edition %} <small>(preliminary)</small>{% endif %}</h2>
+    {% include program.html program=e.program %}
+  </article>
+
+  <aside class="edition__side">
+    <section class="card" id="dates">
+      <h2 class="card__title">Important dates</h2>
+      {% include dates.html dates=e.dates %}
+    </section>
+
+    {%- if e.keynotes.size > 0 %}
+    <section class="card">
+      <h2 class="card__title">Invited talk{% if e.keynotes.size > 1 %}s{% endif %}</h2>
+      <ul class="keynote-list">
+        {%- for k in e.keynotes %}<li>{% include keynote.html k=k %}</li>{% endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- if previous.size > 0 %}
+    <section class="card">
+      <h2 class="card__title">Previous keynotes</h2>
+      <ul class="keynote-list keynote-list--compact">
+        {%- for p in previous limit: 2 %}{% for k in p.keynotes %}
+        <li><span class="keynote__year">{{ p.year }}</span>{% include keynote.html k=k %}</li>
+        {%- endfor %}{% endfor %}
+      </ul>
+      <a class="card__more" href="{{ '/history/' | relative_url }}">All editions →</a>
+    </section>
+    {%- endif %}
+  </aside>
+</div>
+
+{% include submit-banner.html edition=e %}
+
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section__title">Organisers</h2>
+    {% include organisers-grid.html ids=e.organisers %}
+  </div>
+</section>
+{%- endif %}

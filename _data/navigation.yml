@@ -1,0 +1,7 @@
+# Main menu. `url` is relative to the site root.
+- title: Workshop
+  url: /
+- title: Organisers
+  url: /about/
+- title: History
+  url: /history/

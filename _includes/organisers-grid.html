@@ -1,0 +1,14 @@
+{%- comment -%} Compact organiser cards. Params: ids (optional list of organiser ids) {%- endcomment -%}
+<ul class="people">
+  {%- for o in site.data.organisers %}
+  {%- if include.ids == nil or include.ids contains o.id %}
+  <li class="person">
+    <a href="{{ '/about/' | relative_url }}#{{ o.id }}">
+      <img class="person__photo" src="{{ o.photo | relative_url }}" alt="Portrait of {{ o.name }}" loading="lazy" width="160" height="160">
+      <span class="person__name">{{ o.short_name | default: o.name }}</span>
+      <span class="person__aff">{{ o.affiliation }}</span>
+    </a>
+  </li>
+  {%- endif %}
+  {%- endfor %}
+</ul>

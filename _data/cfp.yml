@@ -1,0 +1,14 @@
+# Call-for-papers content shared by all editions (an edition may override
+# `topics` in its own front matter).
+topics:
+  - global search vs. local search
+  - exploration vs. exploitation
+  - time and space complexity
+  - premature convergence and stagnation
+  - structural bias
+  - genotypic or phenotypic diversity
+  - robustness of the produced solution
+  - secondary benchmarking
+  - anytime performance
+
+latex_header: '\documentclass[dvipsnames,format=sigconf,anonymous=true,review=true]{acmart}'

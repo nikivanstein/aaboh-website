@@ -1,0 +1,7 @@
+{%- comment -%} One keynote. Params: k (speaker, title, url, slides) {%- endcomment -%}
+{%- assign k = include.k -%}
+<span class="keynote">
+  <span class="keynote__speaker">{% if k.url %}<a href="{{ k.url }}">{{ k.speaker }}</a>{% else %}{{ k.speaker }}{% endif %}</span>
+  <span class="keynote__title">“{{ k.title }}”</span>
+  {%- if k.slides %} <a class="keynote__slides" href="{{ k.slides | relative_url }}">Slides (PDF)</a>{% endif %}
+</span>

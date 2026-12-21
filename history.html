@@ -1,0 +1,26 @@
+---
+title: History
+permalink: /history/
+eyebrow: AABOH
+lead: AABOH has been held as a workshop at GECCO every year since 2021. Below are all editions and their invited talks.
+---
+{%- assign editions = site.editions | sort: "year" | reverse %}
+<ol class="history">
+  {%- for e in editions %}
+  <li class="history__item{% if e.year == site.current_edition %} history__item--current{% endif %}">
+    <div class="history__year">{{ e.year }}</div>
+    <div class="history__body">
+      <h2 class="history__title">
+        <a href="{{ e.url | relative_url }}">AABOH {{ e.year }}</a>
+        {%- if e.year == site.current_edition %} <span class="tag tag--accent">current</span>{% endif %}
+      </h2>
+      <p class="history__meta">{% include ordinal.html n=e.number %} edition · {{ e.gecco }}{% if e.location %} · {{ e.location }}{% endif %}{% if e.external_url %} · <a href="{{ e.external_url }}">archived website</a>{% endif %}</p>
+      {%- if e.keynotes.size > 0 %}
+      <ul class="keynote-list">
+        {%- for k in e.keynotes %}<li>{% include keynote.html k=k %}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

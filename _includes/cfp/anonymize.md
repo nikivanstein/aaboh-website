@@ -1,0 +1,1 @@
+Submitted papers should be **anonymized**. This means that they should *not* contain any element that may reveal the identity of their authors. This includes author names, affiliations, and acknowledgments. Moreover, any references to any of the author’s own work should be made as if the work belonged to someone else.

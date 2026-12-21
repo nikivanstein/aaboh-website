@@ -3,7 +3,7 @@
 <section class="hero{% unless e.hero_image %} hero--plain{% endunless %}"{% if e.hero_image %} style="--hero-image: url('{{ e.hero_image | relative_url }}')"{% endif %}>
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="container hero__inner">
-    <p class="hero__eyebrow">{{ e.gecco }} workshop{% if e.location %} <span aria-hidden="true">·</span> {{ e.location }}{% endif %}</p>
+    <p class="hero__eyebrow">{{ e.gecco }} workshop{% if e.location %} <span aria-hidden="true">·</span> {{ e.location }}{% endif %}{% if e.conference_dates %} <span aria-hidden="true">·</span> {{ e.conference_dates }}{% endif %}</p>
     <h1 class="hero__title">AABOH <span class="hero__year">{{ e.year }}</span></h1>
     <p class="hero__subtitle">{{ site.long_title }}</p>
     {%- if e.number %}
@@ -11,11 +11,15 @@
     {%- endif %}
     {%- unless e.archived %}
     <div class="hero__actions">
+      {%- if e.year == site.current_edition %}
       <a class="btn btn--light" href="#cfp">Call for papers</a>
+      {%- else %}
+      <a class="btn btn--light" href="#program">Programme</a>
+      {%- endif %}
       <a class="btn btn--ghost" href="#dates">Important dates</a>
     </div>
     {%- assign deadline = e.dates | where: "deadline", true | first %}
-    {%- if deadline %}
+    {%- if deadline and e.year == site.current_edition %}
     {%- assign dl = deadline.extended | default: deadline.date %}
     <p class="hero__countdown" data-countdown="{{ dl | date: '%Y-%m-%d' }}" hidden></p>
     {%- endif %}

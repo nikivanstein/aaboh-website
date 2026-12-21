@@ -8,7 +8,7 @@ deployed to GitHub Pages by GitHub Actions.
 
 ```
 _config.yml            site settings — `current_edition` picks the home page edition
-_editions/2026.md      one file per workshop year (dates, programme, keynotes, links)
+_editions/2027.md      one file per workshop year (dates, programme, keynotes, links)
 _data/organisers.yml   organisers (photo, affiliation, bio)
 _data/navigation.yml   main menu
 _data/cfp.yml          shared call-for-papers topics + LaTeX header
@@ -27,12 +27,13 @@ Existing URLs of the old WordPress site (`/about/`, `/history/`,
 
 ## Common tasks
 
-**Start a new edition (e.g. 2027)**
+**Start a new edition (e.g. 2028)**
 
-1. Copy `_editions/2026.md` to `_editions/2027.md`; update `year`, `number`,
-   `permalink` (`/gecco-27-workshop/`), `gecco`, `location`, links and `dates`.
+1. Copy `_editions/2027.md` to `_editions/2028.md`; update `year`, `number`,
+   `permalink` (`/gecco-28-workshop/`), `gecco`, `location`, `logo`, links and `dates`.
 2. Optionally add a hero image to `assets/img/heroes/` and set `hero_image`.
-3. Set `current_edition: 2027` in `_config.yml`.
+3. Set `current_edition: 2028` in `_config.yml`, and replace the favicons in
+   `assets/img/` (`favicon-32.png`, `favicon-96.png`, `apple-touch-icon.png`).
 
 The previous edition automatically becomes an archive page and appears on
 `/history/`.
